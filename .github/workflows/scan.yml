@@ -12,10 +12,10 @@ on:
         default: false
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
-  group: scan
+  group: journal
   cancel-in-progress: false
 
 jobs:
@@ -43,6 +43,17 @@ jobs:
             python3 ci/pipeline.py --ping
           else
             python3 ci/pipeline.py
+          fi
+      - name: Enregistrer le journal
+        if: always()
+        run: |
+          if [ -n "$(git status --porcelain journal)" ]; then
+            git config user.name "trader-bot"
+            git config user.email "trader-bot@users.noreply.github.com"
+            git add journal
+            git commit -q -m "journal"
+            git pull --rebase -q
+            git push -q
           fi
       - name: Sauvegarder l'état
         if: always()

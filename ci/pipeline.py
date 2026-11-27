@@ -39,6 +39,8 @@ CFG = {
     "targets": ["1R", "2R"],
     "min_mc_avg_r": 0.05,
     "min_hist_trades": 15,
+    "max_pct_over": 3.0,           # hypothèse à valider par le journal : ignorer les cassures déjà étirées
+    "min_bar_dollar_vol": 250000,  # hypothèse : liquidité minimale par bougie de 5 min (USD)
 }
 
 
@@ -79,6 +81,36 @@ def save_state(st):
     os.makedirs(STATE_DIR, exist_ok=True)
     with open(os.path.join(STATE_DIR, "state.json"), "w") as f:
         json.dump(st, f)
+
+
+def journal_path(day):
+    return os.environ.get("JOURNAL_FILE") or os.path.join(ROOT, "journal", "%s.json" % day)
+
+
+def load_journal(day):
+    try:
+        with open(journal_path(day)) as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return []
+
+
+def save_journal(day, records):
+    if not records:
+        return
+    path = journal_path(day)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w") as f:
+        json.dump(records, f, ensure_ascii=False, indent=1)
+
+
+def load_allowed():
+    """Liste facultative des titres disponibles chez XTB (ci/xtb_symbols.txt, un symbole par ligne)."""
+    try:
+        with open(os.path.join(ROOT, "ci", "xtb_symbols.txt")) as f:
+            return {l.strip().upper().split(".")[0] for l in f if l.strip() and not l.startswith("#")}
+    except OSError:
+        return set()
 
 
 def eurusd():
@@ -139,17 +171,24 @@ def hhmm_to_min(s):
 
 
 def evaluate(symbol, work, now, rate, state):
-    """Retourne (ticket|None, motif de rejet)."""
+    """Retourne (ticket|None, motif de rejet, enregistrement de journal|None)."""
     off_entry, off_tm = os.environ.get("OFFLINE_ENTRY"), os.environ.get("OFFLINE_TM")
     rc, out, _ = run("trader-entry/entry.py", ["check", symbol, "--setup", "orb", "--write", "--json"], work, off_entry)
     entry = parse_json(out)
     if rc != 0 or not entry or entry.get("status") != "triggered":
-        return None, "pas de déclenchement"
+        return None, "pas de déclenchement", None
     trig = entry["trigger"]
+    rec = {"symbol": symbol, "day": now.strftime("%Y-%m-%d"), "seen_at": now.strftime("%H:%M"),
+           "trigger_time": trig["time"], "volume_x": trig.get("volume_x"), "pct_over": trig.get("pct_over")}
     age = now.hour * 60 + now.minute - hhmm_to_min(trig["time"])
     if age > CFG["max_trigger_age_min"] or age < 0:
-        return None, "signal trop ancien"
-    best = None
+        rec["reject"] = "signal trop ancien"
+        return None, rec["reject"], rec
+    bar_vol = (entry.get("opening_range") or {}).get("avg_volume") or 0
+    if bar_vol * trig["price"] < CFG["min_bar_dollar_vol"]:
+        rec["reject"] = "liquidité"
+        return None, rec["reject"], rec
+    cands = []
     for tgt in CFG["targets"]:
         rc, out, _ = run("trader-exit/exit.py", ["plan", "--stop", "or-mid", "--target", tgt, "--write", "--json"], work)
         plan = parse_json(out)
@@ -161,27 +200,39 @@ def evaluate(symbol, work, now, rate, state):
             continue
         ok, why = passes_filter(tm)
         if os.environ.get("TEST_FORCE"):
-            ok = True
-        if ok and (best is None or tm["mc"]["avg_R"] > best[1]["mc"]["avg_R"]):
-            best = (plan, tm, tgt)
-    if not best:
-        return None, "filtre"
-    plan, tm, tgt = best
+            ok, why = True, ""
+        cands.append((ok, why, plan, tm, tgt))
+    if not cands:
+        rec["reject"] = "plan indisponible"
+        return None, rec["reject"], rec
+    oks = [c for c in cands if c[0]]
+    ok, why, plan, tm, tgt = max(oks or cands, key=lambda c: c[3]["mc"]["avg_R"])
+    mc, hist = tm["mc"], tm["history"]
+    rec.update({"entry": plan["entry"], "stop": plan["stop"], "target": plan["target"], "target_label": tgt,
+                "entry_time": plan["entry_time"], "risk": plan["risk_per_share"],
+                "p_target": mc["p_target"], "p_stop": mc["p_stop"], "mc_avg_R": mc["avg_R"],
+                "hist_n": hist["triggered"], "hist_avg_R": hist["avg_R"], "filter_ok": ok})
+    if not ok:
+        rec["reject"] = "filtre : " + why
+        return None, rec["reject"], rec
     last = (entry.get("last") or {}).get("close") or plan["entry"]
     if last > plan["entry"] + 0.5 * plan["risk_per_share"] or last >= plan["target"]:
-        return None, "prix déjà parti"
+        rec["reject"] = "prix déjà parti"
+        return None, rec["reject"], rec
     units = size_cfd(plan["entry"], plan["stop"], rate)
     if units < CFG["unit_step"]:
-        return None, "taille nulle"
+        rec["reject"] = "taille nulle"
+        return None, rec["reject"], rec
     loss_eur = units * plan["risk_per_share"] / rate
     gain_eur = units * (plan["target"] - plan["entry"]) / rate
     if loss_eur > CFG["max_loss_eur"] + 1e-9:
-        return None, "perte trop grande"
+        rec["reject"] = "perte trop grande"
+        return None, rec["reject"], rec
     return {
         "symbol": symbol, "plan": plan, "tm": tm, "target_label": tgt, "units": units,
         "expo_eur": units * plan["entry"] / rate, "loss_eur": loss_eur, "gain_eur": gain_eur,
         "last": last,
-    }, ""
+    }, "", rec
 
 
 def format_ticket(t, now, rate):
@@ -252,36 +303,55 @@ def main():
         log("scan sans resultat")
         save_state(state)
         return 0
-    hits = [h for h in scan.get("hits", []) if h["symbol"] not in state["seen"]]
+    journal = load_journal(state["day"])
+    seen = set(state["seen"]) | {r["symbol"] for r in journal}
+    hits = [h for h in scan.get("hits", []) if h["symbol"] not in seen]
+    allowed = load_allowed()
+    if allowed:
+        hits = [h for h in hits if h["symbol"] in allowed]
     if os.environ.get("TEST_ONLY"):
         hits = [h for h in hits if h["symbol"] == os.environ["TEST_ONLY"]]
-    hits.sort(key=lambda h: -h.get("pct_over", 0))
-    log("scan: %d configurations, %d nouvelles" % (scan.get("counts", {}).get("hits", len(scan.get("hits", []))), len(hits)))
+    stretched = [h for h in hits if h.get("pct_over", 0) > CFG["max_pct_over"]]
+    for h in stretched:
+        state["seen"][h["symbol"]] = "etendu"
+        journal.append({"symbol": h["symbol"], "day": state["day"], "seen_at": now.strftime("%H:%M"),
+                        "pct_over": h.get("pct_over"), "reject": "cassure étirée"})
+    hits = [h for h in hits if h not in stretched]
+    # les cassures les plus fraîches et les moins étirées d'abord
+    hits.sort(key=lambda h: (-h.get("bar_index", 0), h.get("pct_over", 0)))
+    log("scan: %d configurations, %d a evaluer" % (scan.get("counts", {}).get("hits", len(scan.get("hits", []))), len(hits)))
 
     try:
         rate = eurusd()
     except Exception:
         log("taux EUR/USD indisponible : passage annule")
+        save_journal(state["day"], journal)
         return 0
 
     for h in hits[:CFG["max_eval_per_run"]]:
         sym = h["symbol"]
         try:
-            ticket, why = evaluate(sym, work, now, rate, state)
+            ticket, why, rec = evaluate(sym, work, now, rate, state)
         except Exception as e:  # un titre qui échoue ne bloque pas les autres
-            ticket, why = None, "erreur %s" % type(e).__name__
+            ticket, why, rec = None, "erreur %s" % type(e).__name__, None
         state["seen"][sym] = why or "envoye"
+        if rec is not None:
+            rec["sent"] = False
+            journal.append(rec)
         if not ticket:
             continue
         if spent + ticket["loss_eur"] > CFG["max_daily_loss_eur"]:
             log("plafond de perte journalier atteint")
             break
         notify(topic, "ACHAT CFD %s" % sym, format_ticket(ticket, now, rate), priority="high", tags="chart_with_upwards_trend")
+        rec.update({"sent": True, "units": round(ticket["units"], 2), "rate": rate,
+                    "loss_eur": round(ticket["loss_eur"], 2), "gain_eur": round(ticket["gain_eur"], 2)})
         state["sent"].append({"symbol": sym, "loss_eur": round(ticket["loss_eur"], 2)})
         spent += ticket["loss_eur"]
         log("ticket envoye (%d aujourd'hui)" % len(state["sent"]))
         if len(state["sent"]) >= CFG["max_trades_per_day"]:
             break
+    save_journal(state["day"], journal)
     save_state(state)
     return 0
 
