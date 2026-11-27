@@ -1,0 +1,52 @@
+name: scan
+
+on:
+  schedule:
+    # Toutes les 5 minutes (UTC) ; le script ignore tout ce qui est hors fenêtre NYSE.
+    - cron: "*/5 13-20 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      ping:
+        description: "Envoyer seulement une notification de test"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scan
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - id: day
+        run: echo "day=$(TZ=America/New_York date +%F)" >> "$GITHUB_OUTPUT"
+      - name: Restaurer l'état du jour
+        uses: actions/cache/restore@v4
+        with:
+          path: .state
+          key: state-${{ steps.day.outputs.day }}-${{ github.run_id }}
+          restore-keys: state-${{ steps.day.outputs.day }}-
+      - name: Pipeline
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          if [ "${{ inputs.ping }}" = "true" ]; then
+            python3 ci/pipeline.py --ping
+          else
+            python3 ci/pipeline.py
+          fi
+      - name: Sauvegarder l'état
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .state
+          key: state-${{ steps.day.outputs.day }}-${{ github.run_id }}
