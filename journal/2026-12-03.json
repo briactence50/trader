@@ -22,7 +22,11 @@
   "units": 0.44,
   "rate": 1.0827,
   "loss_eur": 2.82,
-  "gain_eur": 2.82
+  "gain_eur": 2.82,
+  "outcome": "stop",
+  "exit": 235.41,
+  "R": -1.0,
+  "pnl_eur": -2.82
  },
  {
   "symbol": "ARM",
@@ -44,7 +48,10 @@
   "hist_avg_R": -0.156,
   "filter_ok": false,
   "reject": "filtre : historique",
-  "sent": false
+  "sent": false,
+  "outcome": "target",
+  "exit": 182.93,
+  "R": 1.0
  },
  {
   "symbol": "ZS",
@@ -66,7 +73,10 @@
   "hist_avg_R": 0.066,
   "filter_ok": false,
   "reject": "filtre : simulation",
-  "sent": false
+  "sent": false,
+  "outcome": "close",
+  "exit": 302.04,
+  "R": -0.33
  },
  {
   "symbol": "ARQQ",
@@ -111,7 +121,11 @@
   "units": 0.39,
   "rate": 1.0827,
   "loss_eur": 2.54,
-  "gain_eur": 2.54
+  "gain_eur": 2.54,
+  "outcome": "close",
+  "exit": 271.46,
+  "R": -0.34,
+  "pnl_eur": -0.87
  },
  {
   "symbol": "FTNT",
@@ -136,6 +150,10 @@
   "units": 0.65,
   "rate": 1.0827,
   "loss_eur": 2.53,
-  "gain_eur": 2.53
+  "gain_eur": 2.53,
+  "outcome": "close",
+  "exit": 164.86,
+  "R": -0.36,
+  "pnl_eur": -0.91
  }
 ]
