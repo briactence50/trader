@@ -19,7 +19,10 @@
   "hist_avg_R": -0.137,
   "filter_ok": false,
   "reject": "filtre : simulation",
-  "sent": false
+  "sent": false,
+  "outcome": "stop",
+  "exit": 196.49,
+  "R": -1.0
  },
  {
   "symbol": "CTAS",
@@ -41,7 +44,10 @@
   "hist_avg_R": 0.033,
   "filter_ok": false,
   "reject": "filtre : simulation",
-  "sent": false
+  "sent": false,
+  "outcome": "close",
+  "exit": 224.92,
+  "R": -0.1
  },
  {
   "symbol": "FFIV",
@@ -63,7 +69,10 @@
   "hist_avg_R": -0.082,
   "filter_ok": false,
   "reject": "filtre : simulation",
-  "sent": false
+  "sent": false,
+  "outcome": "stop",
+  "exit": 441.75,
+  "R": -1.0
  },
  {
   "symbol": "SHW",
