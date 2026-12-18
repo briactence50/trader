@@ -1,0 +1,82 @@
+[
+ {
+  "symbol": "VRT",
+  "day": "2026-12-18",
+  "seen_at": "13:00",
+  "trigger_time": "12:40 PM",
+  "volume_x": 0.17,
+  "pct_over": 0.04,
+  "reject": "signal trop ancien",
+  "sent": false
+ },
+ {
+  "symbol": "CRWV",
+  "day": "2026-12-18",
+  "seen_at": "13:00",
+  "trigger_time": "12:35 PM",
+  "volume_x": 0.28,
+  "pct_over": 0.03,
+  "reject": "signal trop ancien",
+  "sent": false
+ },
+ {
+  "symbol": "CBRS",
+  "day": "2026-12-18",
+  "seen_at": "13:00",
+  "trigger_time": "12:15 PM",
+  "volume_x": 0.18,
+  "pct_over": 0.07,
+  "reject": "signal trop ancien",
+  "sent": false
+ },
+ {
+  "symbol": "NBIS",
+  "day": "2026-12-18",
+  "seen_at": "13:00",
+  "trigger_time": "12:05 PM",
+  "volume_x": 0.25,
+  "pct_over": 0.03,
+  "reject": "signal trop ancien",
+  "sent": false
+ },
+ {
+  "symbol": "SMCI",
+  "day": "2026-12-18",
+  "seen_at": "13:00",
+  "trigger_time": "12:05 PM",
+  "volume_x": 0.18,
+  "pct_over": 0.18,
+  "reject": "signal trop ancien",
+  "sent": false
+ },
+ {
+  "symbol": "MPWR",
+  "day": "2026-12-18",
+  "seen_at": "13:00",
+  "trigger_time": "12:05 PM",
+  "volume_x": 0.16,
+  "pct_over": 0.31,
+  "reject": "signal trop ancien",
+  "sent": false
+ },
+ {
+  "symbol": "SKHY",
+  "day": "2026-12-18",
+  "seen_at": "13:00",
+  "trigger_time": "12:05 PM",
+  "volume_x": 0.14,
+  "pct_over": 0.32,
+  "reject": "signal trop ancien",
+  "sent": false
+ },
+ {
+  "symbol": "AMAT",
+  "day": "2026-12-18",
+  "seen_at": "13:00",
+  "trigger_time": "12:05 PM",
+  "volume_x": 0.11,
+  "pct_over": 0.36,
+  "reject": "signal trop ancien",
+  "sent": false
+ }
+]
