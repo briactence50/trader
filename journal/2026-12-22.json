@@ -19,7 +19,10 @@
   "hist_avg_R": -0.166,
   "filter_ok": false,
   "reject": "filtre : simulation",
-  "sent": false
+  "sent": false,
+  "outcome": "close",
+  "exit": 367.38,
+  "R": 0.28
  },
  {
   "symbol": "ON",
@@ -41,7 +44,10 @@
   "hist_avg_R": 0.065,
   "filter_ok": false,
   "reject": "filtre : simulation",
-  "sent": false
+  "sent": false,
+  "outcome": "stop",
+  "exit": 67.76,
+  "R": -1.0
  },
  {
   "symbol": "AVGO",
