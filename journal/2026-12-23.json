@@ -1,0 +1,97 @@
+[
+ {
+  "symbol": "WDC",
+  "day": "2026-12-23",
+  "seen_at": "14:30",
+  "trigger_time": "2:25 PM",
+  "volume_x": 0.33,
+  "pct_over": 0.01,
+  "entry": 359.92,
+  "stop": 354.95,
+  "target": 364.89,
+  "target_label": "1R",
+  "entry_time": "2:25 PM",
+  "risk": 4.97,
+  "p_target": 0.306,
+  "p_stop": 0.2382,
+  "mc_avg_R": 0.088,
+  "hist_n": 36,
+  "hist_avg_R": 0.14,
+  "filter_ok": true,
+  "sent": true,
+  "units": 0.29,
+  "rate": 1.0678,
+  "loss_eur": 1.35,
+  "gain_eur": 1.35
+ },
+ {
+  "symbol": "CRCL",
+  "day": "2026-12-23",
+  "seen_at": "14:30",
+  "trigger_time": "2:10 PM",
+  "volume_x": 0.08,
+  "pct_over": 0.11,
+  "reject": "signal trop ancien",
+  "sent": false
+ },
+ {
+  "symbol": "PWR",
+  "day": "2026-12-23",
+  "seen_at": "14:30",
+  "trigger_time": "1:50 PM",
+  "volume_x": 0.32,
+  "pct_over": 0.01,
+  "reject": "signal trop ancien",
+  "sent": false
+ },
+ {
+  "symbol": "MDB",
+  "day": "2026-12-23",
+  "seen_at": "14:30",
+  "trigger_time": "1:50 PM",
+  "volume_x": 1.9,
+  "pct_over": 0.04,
+  "reject": "signal trop ancien",
+  "sent": false
+ },
+ {
+  "symbol": "HON",
+  "day": "2026-12-23",
+  "seen_at": "14:30",
+  "trigger_time": "1:45 PM",
+  "volume_x": 1.07,
+  "pct_over": 0.01,
+  "reject": "signal trop ancien",
+  "sent": false
+ },
+ {
+  "symbol": "GD",
+  "day": "2026-12-23",
+  "seen_at": "14:30",
+  "trigger_time": "1:45 PM",
+  "volume_x": 0.21,
+  "pct_over": 0.03,
+  "reject": "signal trop ancien",
+  "sent": false
+ },
+ {
+  "symbol": "ANF",
+  "day": "2026-12-23",
+  "seen_at": "14:30",
+  "trigger_time": "1:40 PM",
+  "volume_x": 0.96,
+  "pct_over": 0.01,
+  "reject": "signal trop ancien",
+  "sent": false
+ },
+ {
+  "symbol": "USB",
+  "day": "2026-12-23",
+  "seen_at": "14:30",
+  "trigger_time": "1:35 PM",
+  "volume_x": 0.75,
+  "pct_over": 0.01,
+  "reject": "signal trop ancien",
+  "sent": false
+ }
+]
