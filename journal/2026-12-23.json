@@ -22,7 +22,11 @@
   "units": 0.29,
   "rate": 1.0678,
   "loss_eur": 1.35,
-  "gain_eur": 1.35
+  "gain_eur": 1.35,
+  "outcome": "close",
+  "exit": 361.7,
+  "R": 0.36,
+  "pnl_eur": 0.48
  },
  {
   "symbol": "CRCL",
