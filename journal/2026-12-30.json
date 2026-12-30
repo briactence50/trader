@@ -1,0 +1,82 @@
+[
+ {
+  "symbol": "DRI",
+  "day": "2026-12-30",
+  "seen_at": "15:08",
+  "trigger_time": "2:10 PM",
+  "volume_x": 4.01,
+  "pct_over": 0.04,
+  "reject": "signal trop ancien",
+  "sent": false
+ },
+ {
+  "symbol": "OKTA",
+  "day": "2026-12-30",
+  "seen_at": "15:08",
+  "trigger_time": "12:25 PM",
+  "volume_x": 0.07,
+  "pct_over": 0.07,
+  "reject": "signal trop ancien",
+  "sent": false
+ },
+ {
+  "symbol": "FRO",
+  "day": "2026-12-30",
+  "seen_at": "15:08",
+  "trigger_time": "11:25 AM",
+  "volume_x": 0.53,
+  "pct_over": 0.15,
+  "reject": "signal trop ancien",
+  "sent": false
+ },
+ {
+  "symbol": "TKO",
+  "day": "2026-12-30",
+  "seen_at": "15:08",
+  "trigger_time": "11:20 AM",
+  "volume_x": 2.47,
+  "pct_over": 0.04,
+  "reject": "signal trop ancien",
+  "sent": false
+ },
+ {
+  "symbol": "NTSK",
+  "day": "2026-12-30",
+  "seen_at": "15:08",
+  "trigger_time": "11:00 AM",
+  "volume_x": 0.16,
+  "pct_over": 0.07,
+  "reject": "signal trop ancien",
+  "sent": false
+ },
+ {
+  "symbol": "CHKP",
+  "day": "2026-12-30",
+  "seen_at": "15:08",
+  "trigger_time": "10:50 AM",
+  "volume_x": 0.5,
+  "pct_over": 0.06,
+  "reject": "signal trop ancien",
+  "sent": false
+ },
+ {
+  "symbol": "ECO",
+  "day": "2026-12-30",
+  "seen_at": "15:08",
+  "trigger_time": "10:50 AM",
+  "volume_x": 0.15,
+  "pct_over": 0.07,
+  "reject": "signal trop ancien",
+  "sent": false
+ },
+ {
+  "symbol": "PURR",
+  "day": "2026-12-30",
+  "seen_at": "15:08",
+  "trigger_time": "10:50 AM",
+  "volume_x": 0.74,
+  "pct_over": 0.16,
+  "reject": "signal trop ancien",
+  "sent": false
+ }
+]
