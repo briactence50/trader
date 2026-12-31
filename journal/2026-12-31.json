@@ -1,0 +1,113 @@
+[
+ {
+  "symbol": "JEM",
+  "day": "2026-12-31",
+  "seen_at": "15:27",
+  "pct_over": 8.18,
+  "reject": "cassure étirée"
+ },
+ {
+  "symbol": "BBY",
+  "day": "2026-12-31",
+  "seen_at": "15:27",
+  "trigger_time": "3:25 PM",
+  "volume_x": 0.75,
+  "pct_over": 0.07,
+  "entry": 93.64,
+  "stop": 92.93,
+  "target": 94.35,
+  "target_label": "1R",
+  "entry_time": "3:25 PM",
+  "risk": 0.71,
+  "p_target": 0.1205,
+  "p_stop": 0.1268,
+  "mc_avg_R": -0.018,
+  "hist_n": 31,
+  "hist_avg_R": 0.023,
+  "filter_ok": false,
+  "reject": "filtre : simulation",
+  "sent": false
+ },
+ {
+  "symbol": "ADBE",
+  "day": "2026-12-31",
+  "seen_at": "15:27",
+  "trigger_time": "3:20 PM",
+  "volume_x": 0.81,
+  "pct_over": 0.01,
+  "entry": 202.12,
+  "stop": 201.21,
+  "target": 203.94,
+  "target_label": "2R",
+  "entry_time": "3:20 PM",
+  "risk": 0.91,
+  "p_target": 0.0867,
+  "p_stop": 0.3461,
+  "mc_avg_R": 0.081,
+  "hist_n": 37,
+  "hist_avg_R": -0.415,
+  "filter_ok": false,
+  "reject": "filtre : simulation",
+  "sent": false
+ },
+ {
+  "symbol": "ANF",
+  "day": "2026-12-31",
+  "seen_at": "15:27",
+  "trigger_time": "3:10 PM",
+  "volume_x": 1.76,
+  "pct_over": 0.02,
+  "reject": "signal trop ancien",
+  "sent": false
+ },
+ {
+  "symbol": "GM",
+  "day": "2026-12-31",
+  "seen_at": "15:27",
+  "trigger_time": "3:10 PM",
+  "volume_x": 1.01,
+  "pct_over": 0.02,
+  "reject": "signal trop ancien",
+  "sent": false
+ },
+ {
+  "symbol": "NFLX",
+  "day": "2026-12-31",
+  "seen_at": "15:27",
+  "trigger_time": "3:10 PM",
+  "volume_x": 0.39,
+  "pct_over": 0.1,
+  "reject": "signal trop ancien",
+  "sent": false
+ },
+ {
+  "symbol": "Z",
+  "day": "2026-12-31",
+  "seen_at": "15:27",
+  "trigger_time": "3:05 PM",
+  "volume_x": 0.63,
+  "pct_over": 0.27,
+  "reject": "signal trop ancien",
+  "sent": false
+ },
+ {
+  "symbol": "FLEX",
+  "day": "2026-12-31",
+  "seen_at": "15:27",
+  "trigger_time": "2:10 PM",
+  "volume_x": 0.23,
+  "pct_over": 0.02,
+  "reject": "signal trop ancien",
+  "sent": false
+ },
+ {
+  "symbol": "APP",
+  "day": "2026-12-31",
+  "seen_at": "15:27",
+  "trigger_time": "1:35 PM",
+  "volume_x": 0.12,
+  "pct_over": 0.12,
+  "reject": "signal trop ancien",
+  "sent": false
+ }
+]
