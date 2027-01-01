@@ -26,7 +26,10 @@
   "hist_avg_R": 0.023,
   "filter_ok": false,
   "reject": "filtre : simulation",
-  "sent": false
+  "sent": false,
+  "outcome": "close",
+  "exit": 93.35,
+  "R": -0.41
  },
  {
   "symbol": "ADBE",
@@ -48,7 +51,10 @@
   "hist_avg_R": -0.415,
   "filter_ok": false,
   "reject": "filtre : simulation",
-  "sent": false
+  "sent": false,
+  "outcome": "close",
+  "exit": 202.48,
+  "R": 0.4
  },
  {
   "symbol": "ANF",
